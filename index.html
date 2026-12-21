@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Happy Birthday, Ate Celsea!</title>
+<meta name="claude:search" content="A birthday greeting card page for a BTS fan, written in Taglish. Tap the lightstick to make it glow, then open seven purple hearts to read birthday wishes. Purple concert-night look, also known as an ARMY birthday e-card.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#150b2c;--surface:#25164a;--line:#42296f;--ink:#f6f1ff;--muted:#c3b6e6;--glow:#b794ff;--pop:#ff7ab8;--on-pop:#1a0f33;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark;
+}
+@media (prefers-color-scheme:light){
+  :root:not([data-theme="dark"]){--bg:#f6f1ff;--surface:#fff;--line:#d9caf6;--ink:#241346;--muted:#5f4d8a;--glow:#7a4be0;--pop:#d6337f;--on-pop:#fff;color-scheme:light}
+}
+:root[data-theme="light"]{--bg:#f6f1ff;--surface:#fff;--line:#d9caf6;--ink:#241346;--muted:#5f4d8a;--glow:#7a4be0;--pop:#d6337f;--on-pop:#fff;color-scheme:light}
+:root[data-theme="dark"]{--bg:#150b2c;--surface:#25164a;--line:#42296f;--ink:#f6f1ff;--muted:#c3b6e6;--glow:#b794ff;--pop:#ff7ab8;--on-pop:#1a0f33;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",system-ui,sans-serif;font-size:18px;line-height:1.6;overflow-x:hidden}
+main{max-width:640px;margin:0 auto;padding:40px 22px 80px;text-align:center}
+h1,h2{font-family:"Bricolage Grotesque","DM Sans",system-ui,sans-serif;margin:0;line-height:1}
+.stage{position:relative;padding-top:10px}
+.stick{display:block;margin:0 auto;border:0;padding:0;background:none;cursor:pointer;width:130px}
+.stick svg{display:block;overflow:visible}
+.orb{fill:#ebe5f8;stroke:var(--line);stroke-width:2;transition:fill .4s,filter .4s}
+.ring{fill:none;stroke:var(--line);stroke-width:2;opacity:.7;transition:stroke .4s}
+.core{fill:#cfc4ea;transition:fill .4s}
+.grip,.collar{fill:var(--line)}
+.btn{fill:var(--glow)}
+.stick.on .orb{fill:url(#g);stroke:none;filter:drop-shadow(0 0 22px var(--glow)) drop-shadow(0 0 60px var(--glow))}
+.stick.on .ring{stroke:#fff}
+.stick.on .core{fill:#fff}
+.hint{color:var(--muted);font-size:.95rem;margin:10px 0 0;min-height:1.6em}
+h1{font-size:clamp(2.6rem,12vw,4.8rem);font-weight:800;letter-spacing:-.02em;margin-top:28px}
+.sub{color:var(--muted);margin:18px auto 0;max-width:34ch}
+.msg{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px 24px;margin:36px 0 12px;text-align:left}
+.msg p{margin:0 0 14px}
+.msg p:last-child{margin:0}
+.hearts{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:34px 0 18px}
+.h{width:48px;height:48px;border-radius:50%;border:2px solid var(--line);background:transparent;color:var(--glow);font-size:1.4rem;cursor:pointer;font-family:inherit;transition:transform .15s}
+.h:hover{transform:scale(1.08)}
+.h.read{background:var(--pop);border-color:var(--pop);color:var(--on-pop)}
+.h[aria-expanded="true"]{outline:3px solid var(--glow);outline-offset:3px}
+:focus-visible{outline:3px solid var(--pop);outline-offset:3px}
+.wish{min-height:104px;background:var(--surface);border:1px dashed var(--line);border-radius:18px;padding:22px;display:flex;align-items:center;justify-content:center;font-size:1.15rem}
+.progress{color:var(--muted);font-size:.95rem;margin-top:12px}
+.final{margin-top:40px;display:none}
+.final.show{display:block}
+.final h2{font-size:2rem}
+.final p{color:var(--muted)}
+.sign{font-family:"Bricolage Grotesque",sans-serif;font-size:1.5rem;font-weight:800;color:var(--pop);margin-top:14px}
+.heart-fx{position:fixed;bottom:-30px;pointer-events:none;z-index:9;animation:rise 2.4s ease-out forwards}
+@keyframes rise{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.heart-fx{animation-duration:.01s}.orb,.ring,.core{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <div class="stage">
+    <button class="stick" id="stick" aria-pressed="false" aria-label="Light up the lightstick">
+      <svg viewBox="0 0 120 235" width="130" aria-hidden="true"><defs><radialGradient id="g" cx="50%" cy="42%" r="62%"><stop offset="0" style="stop-color:#fff"/><stop offset=".45" style="stop-color:var(--glow)"/><stop offset="1" style="stop-color:var(--pop)"/></radialGradient></defs><path class="grip" d="M45 112 L75 112 L70 210 Q60 222 50 210 Z"/><circle class="btn" cx="60" cy="150" r="6"/><rect class="collar" x="38" y="104" width="44" height="14" rx="7"/><circle class="orb" cx="60" cy="56" r="52"/><ellipse class="ring" cx="60" cy="56" rx="52" ry="17"/><ellipse class="ring" cx="60" cy="56" rx="17" ry="52"/><circle class="core" cx="60" cy="56" r="13"/></svg>
+    </button>
+    <p class="hint" id="hint">Tap the lightstick 💜</p>
+  </div>
+
+  <h1 id="title">Happy Birthday,<br>Ate Celsea!</h1>
+
+  <div class="msg">
+    <p>God bless and enjoy your day! 💜</p>
+    <p>May your day be happy and filled with good vibes as you celebrate your birthday.</p>
+    <p>Borahae~</p>
+  </div>
+
+  <div class="hearts" id="hearts" role="group" aria-label="Seven birthday wishes"></div>
+  <div class="wish" id="wish" aria-live="polite">Pumili ng puso para basahin ang wish.</div>
+  <div class="progress" id="prog">0 of 7 opened</div>
+
+  <section class="final" id="final">
+    <h2>Last one, promise.</h2>
+    <p>Sana ma-feel mo kung gaano ka ka-special ngayong araw. Libre kita ng milk tea pag nagkita tayo.</p>
+    <div class="sign">Borahae 💜</div>
+  </section>
+</main>
+
+<script>
+var wishes=[
+ "Sana ang birthday mo ay mag-Dynamite ng happiness",
+ "Sana smooth as Butter ang takbo ng araw mo, pati ang wifi pag may live stream.",
+ "No need na nang Permission to Dance te, kayang kaya mong sumayaw!",
+ "Sana laging Spring Day ang vibes mo sa kahit anong pagsubok ng buhay.",
+ "Galing mo kumanta te, mapapa-Mic Drop na lang ako!",
+ "Nawa Yet To Come pa ang mga masasayang page in the future!",
+ "Kahit anong mangyari, Life Goes On pa rin, Fightinggg!"
+];
+var read={},$=function(i){return document.getElementById(i)};
+var hs=$("hearts");
+wishes.forEach(function(w,i){
+  var b=document.createElement("button");b.className="h";b.textContent=["🐨","🐹","🐱","🐿️","🐥","🐯","🐰"][i];
+  b.setAttribute("aria-label","Wish "+(i+1)+" of 7");b.setAttribute("aria-expanded","false");
+  b.onclick=function(){
+    document.querySelectorAll(".h").forEach(function(o){o.setAttribute("aria-expanded","false")});
+    b.setAttribute("aria-expanded","true");b.classList.add("read");
+    read[i]=1;$("wish").textContent=w;
+    var n=Object.keys(read).length;
+    $("prog").textContent=n+" of 7 opened";
+    if(n===7)$("final").classList.add("show");
+    fx(5);
+  };
+  hs.appendChild(b);
+});
+$("stick").onclick=function(){
+  var on=this.classList.toggle("on");
+  this.setAttribute("aria-pressed",on);
+  $("hint").textContent=on?"Ayan te may palight stick":"Tap the lightstick 💜";
+  if(on)fx(14);
+};
+function fx(n){
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  for(var i=0;i<n;i++){
+    var s=document.createElement("span");s.className="heart-fx";s.textContent=["💜","💗","✨"][i%3];
+    s.style.left=Math.random()*95+"vw";s.style.fontSize=(18+Math.random()*20)+"px";
+    s.style.animationDelay=(Math.random()*.5)+"s";
+    document.body.appendChild(s);setTimeout(function(e){e.remove()},3200,s);
+  }
+}
+try{
+  var nm=decodeURIComponent(location.hash.slice(1)).replace(/-/g," ").trim();
+  if(nm&&nm.length<30){$("title").textContent="Happy Birthday, "+nm+"!";document.title="Happy Birthday, "+nm+"!"}
+}catch(e){}
+</script>
+</body>
+</html>
